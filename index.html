@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>MONKEY MORPH — Precision Platformer</title>
+    <meta name="description" content="MONKEY MORPH é um jogo de plataforma 2D focado em Level Morphing. A floresta muda em tempo real.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-glow"></div>
+            <h1 class="title-text">MONKEY MORPH</h1>
+            <p class="subtitle">A FLORESTA ESTÁ VIVA</p>
+            <div class="menu-buttons">
+                <button id="btn-play" class="menu-btn">JOGAR</button>
+                <button id="btn-how" class="menu-btn secondary">COMO JOGAR</button>
+            </div>
+            <p class="platform-hint" id="platform-hint"></p>
+        </div>
+
+        <!-- How To Play -->
+        <div id="how-screen" class="screen">
+            <h2 class="screen-title">CONTROLES</h2>
+            <div class="controls-grid" id="controls-grid"></div>
+            <button id="btn-back-how" class="menu-btn secondary">VOLTAR</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="screen">
+            <div class="hud-top">
+                <div class="hud-item" id="hud-level">NÍVEL 1</div>
+                <div class="hud-item" id="hud-state">CALMO</div>
+                <div class="hud-item" id="hud-deaths">💀 0</div>
+            </div>
+            <div class="state-timer-bar">
+                <div class="state-timer-fill" id="state-timer-fill"></div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls" class="screen">
+            <div class="mobile-left">
+                <button class="touch-btn" id="touch-left">◀</button>
+                <button class="touch-btn" id="touch-right">▶</button>
+            </div>
+            <div class="mobile-right">
+                <button class="touch-btn jump-btn" id="touch-jump">▲</button>
+            </div>
+        </div>
+
+        <!-- Level Transition -->
+        <div id="transition-screen" class="screen">
+            <div class="transition-content">
+                <div class="cutscene-animation">
+                    <div class="cutscene-banana"></div>
+                    <div class="cutscene-monkey"></div>
+                </div>
+                <h2 class="transition-title" id="transition-title">NÍVEL 2</h2>
+                <p class="transition-sub" id="transition-sub">O caos se aproxima...</p>
+            </div>
+        </div>
+
+        <!-- Death Screen -->
+        <div id="death-screen" class="screen">
+            <h2 class="death-text">MORREU</h2>
+            <p class="death-hint" id="death-hint">A floresta mudou. Adapte-se.</p>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen">
+            <div class="victory-glow"></div>
+            <h2 class="victory-title">VITÓRIA</h2>
+            <p class="victory-sub">Você dominou o MONKEY MORPH</p>
+            <div class="victory-stats" id="victory-stats"></div>
+            <button id="btn-restart" class="menu-btn">JOGAR NOVAMENTE</button>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen">
+            <h2 class="pause-title">PAUSADO</h2>
+            <div class="menu-buttons">
+                <button id="btn-resume" class="menu-btn">CONTINUAR</button>
+                <button id="btn-quit" class="menu-btn secondary">SAIR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/worldstate.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
